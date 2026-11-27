@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAKAMONO - Bola Keju Kentang</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            coral: '#D97706',
+                            coralHover: '#B45309',
+                            cream: '#FFF8E9',
+                            offwhite: '#FFFDF7',
+                            dark: '#3E230C',
+                            slate: '#5C4632',
+                            muted: '#777777',
+                            softBorder: '#F0D39A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fff8e9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 4px;
+        }
+
+        .logo {
+            border-radius: 15px;
+        }
+
+        .glass-nav {
+            background: rgba(255, 248, 233, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Background hero */
+        .hero-gradient {
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(45, 27, 12, 0.88),
+                    rgba(128, 75, 25, 0.50)
+                ),
+                url('https://media.istockphoto.com/id/2289804860/id/foto/bola-keju-goreng-renyah-dengan-remah-roti-di-piring-putih.webp?a=1&b=1&s=612x612&w=0&k=20&c=wJ9PC-68kMPvLneC66JwhZdnOZkwivbgIfHloaelbKc=')
+                center / cover no-repeat;
+        }
+
+        /* Background bagian website */
+        .food-pattern {
+            background-color: #fff8e9;
+            background-image:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(234, 179, 8, 0.15) 0 3px,
+                    transparent 4px
+                ),
+                radial-gradient(
+                    circle at 85% 75%,
+                    rgba(180, 83, 9, 0.12) 0 4px,
+                    transparent 5px
+                ),
+                linear-gradient(135deg, #fffdf7, #ffedc2);
+            background-size: 42px 42px, 58px 58px, auto;
+        }
+
+        /* Kartu produk */
+        .product-card {
+            background: linear-gradient(180deg, #fffdf7, #fff0cc);
+            border: 1px solid #f0d39a;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(120, 75, 20, 0.08);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(120, 75, 20, 0.16);
+        }
+
+        /* Banner promosi */
+        .cheese-banner {
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(62, 35, 12, 0.95),
+                    rgba(160, 94, 25, 0.85)
+                ),
+                url('https://media.istockphoto.com/id/1292183485/id/foto/bola-kentang-bola-keju.webp?sa=1&b=1&s=612x612&w=0&k=20&c=vvO4OFTbizcS6MHNjMaaUMWZSQQwBSSz4P5NVntWKjc=')
+                center / cover no-repeat;
+            color: white;
+            border-radius: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-gradient {
+                background-position: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream text-brand-slate font-sans antialiased overflow-x-hidden">
+
+    <!-- NAVIGATION BAR -->
+    <header id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-brand-softBorder">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <a href="#beranda" class="flex items-center gap-3">
+                    <img src="logo.jpeg" width="60" alt="Logo WAKAMONO"
+                        class="logo">
+
+                    <div class="flex flex-col">
+                        <span class="font-bold text-2xl tracking-widest text-brand-dark">
+                            WAKAMONO
+                        </span>
+                        <span class="text-[9px] tracking-wider uppercase font-semibold text-brand-coral">
+                            Potato Cheese Balls
+                        </span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="text-sm hover:text-brand-coral">Beranda</a>
+                    <a href="#tentang" class="text-sm hover:text-brand-coral">Tentang Kami</a>
+                    <a href="#produk" class="text-sm hover:text-brand-coral">Produk</a>
+                    <a href="#tim" class="text-sm hover:text-brand-coral">Tim Kami</a>
+                    <a href="#kontak" class="text-sm hover:text-brand-coral">Kontak</a>
+                </nav>
+
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2 rounded-lg text-brand-dark"
+                    aria-label="Buka menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-brand-cream border-b border-brand-softBorder px-4 pt-2 pb-6 space-y-3">
+
+            <a href="#beranda" class="mobile-link block py-2">Beranda</a>
+            <a href="#tentang" class="mobile-link block py-2">Tentang Kami</a>
+            <a href="#produk" class="mobile-link block py-2">Produk</a>
+            <a href="#pemesanan" class="mobile-link block py-2">Pemesanan</a>
+            <a href="#tim" class="mobile-link block py-2">Tim Kami</a>
+            <a href="#kontak" class="mobile-link block py-2">Kontak</a>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section id="beranda"
+        class="relative min-h-screen hero-gradient flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+
+            <div class="space-y-7 text-white">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Camilan Lezat dan Mengenyangkan
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                    WAKAMONO
+                    <span class="block text-amber-200">
+                        Bola Keju Kentang
+                    </span>
+                </h1>
+
+                <p class="text-stone-200 text-base sm:text-lg leading-relaxed">
+                    Nikmati camilan bola kentang dengan tekstur renyah di luar,
+                    lembut di dalam, dan isian keju yang gurih serta meleleh.
+                    Cocok menemani waktu santai bersama keluarga dan teman.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+
+                    <a href="#produk"
+                        class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 rounded-full">
+                        Lihat Produk
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/20 text-center">
+                    <div>
+                        <p class="text-xl font-bold text-amber-200">Fresh</p>
+                        <p class="text-xs text-stone-200">Dibuat Segar</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-bold text-amber-200">Gurih</p>
+                        <p class="text-xs text-stone-200">Rasa Keju</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-bold text-amber-200">Lezat</p>
+                        <p class="text-xs text-stone-200">Teman Santai</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden md:block">
+                <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
+                    <img
+                        src="https://images.unsplash.com/photo-1658931732448-653eb6264cfe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Kentang untuk camilan"
+                        class="w-full h-[450px] object-cover">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TENTANG KAMI -->
+    <section id="tentang" class="py-24 food-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <div class="flex flex-col items-center justify-center p-8 bg-white/80 rounded-3xl border border-brand-softBorder shadow-sm">
+                    <div class="w-40 h-40 bg-white rounded-2xl p-4 shadow-md flex items-center justify-center mb-6">
+                        <img src="logo.jpeg" alt="Logo WAKAMONO"
+                            class="logo max-w-full max-h-full object-contain">
+                    </div>
+
+                    <h3 class="font-bold text-2xl tracking-widest text-brand-dark mb-2">
+                        WAKAMONO
+                    </h3>
+
+                    <p class="text-xs text-brand-coral uppercase font-bold tracking-widest mb-4">
+                        Potato Cheese Balls
+                    </p>
+
+                    <p class="text-sm text-stone-600 text-center max-w-sm">
+                        WAKAMONO menghadirkan camilan bola keju kentang yang
+                        lezat, praktis, dan cocok dinikmati kapan saja.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 text-brand-coral font-semibold text-sm uppercase tracking-wider">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        Tentang WAKAMONO
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">
+                        Camilan Sederhana dengan Rasa Istimewa
+                    </h2>
+
+                    <p class="leading-relaxed text-sm sm:text-base">
+                        WAKAMONO merupakan usaha kuliner yang menawarkan
+                        bola keju kentang dengan perpaduan kentang lembut
+                        dan keju gurih. Produk dibuat dengan memperhatikan
+                        cita rasa, kebersihan, dan kualitas bahan.
+                    </p>
+
+                    <div class="p-5 rounded-2xl bg-white/90 border border-brand-softBorder">
+                        <h4 class="font-bold text-brand-coral flex items-center gap-2 mb-2">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                            Visi Kami
+                        </h4>
+                        <p class="text-sm text-stone-600">
+                            Menjadi pilihan camilan favorit dengan rasa lezat,
+                            kualitas baik, dan harga yang terjangkau.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/90 border border-brand-softBorder">
+                        <h4 class="font-bold text-brand-dark flex items-center gap-2 mb-2">
+                            <i data-lucide="target" class="w-5 h-5 text-brand-coral"></i>
+                            Misi Kami
+                        </h4>
+
+                        <ul class="text-sm text-stone-600 list-disc list-inside space-y-2">
+                            <li>Menggunakan bahan baku yang berkualitas.</li>
+                            <li>Menjaga kebersihan dalam proses produksi.</li>
+                            <li>Menyediakan camilan dengan rasa yang konsisten.</li>
+                            <li>Memberikan pelayanan yang ramah kepada pelanggan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+<!-- PRODUK WAKAMONO: SATU KARTU HORIZONTAL -->
+<section id="produk" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Judul Produk -->
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+            <span class="text-brand-coral font-semibold text-sm uppercase tracking-wider">
+                Produk Unggulan
+            </span>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">
+                Bola Keju Kentang WAKAMONO
+            </h2>
+
+            <p class="text-stone-600 text-sm sm:text-base">
+                Perpaduan kentang lembut, keju gurih yang lumer,
+                dan lapisan luar yang renyah.
+            </p>
+        </div>
+
+        <!-- Kartu Produk Besar Horizontal -->
+        <div class="product-card flex flex-col md:flex-row overflow-hidden
+                    rounded-3xl border border-brand-softBorder
+                    bg-brand-cream shadow-lg hover:shadow-2xl
+                    transition-shadow duration-300">
+
+            <!-- Foto Produk -->
+            <div class="md:w-1/2 w-full min-h-[280px] md:min-h-[430px]
+                        overflow-hidden bg-stone-100">
+
+                <img
+                    src="foto-bola-keju.jpg"
+                    alt="Bola Keju Kentang Original dengan keju lumer"
+                    class="w-full h-full min-h-[280px] md:min-h-[430px] object-cover"
+                >
+
+            </div>
+
+            <!-- Informasi Produk -->
+            <div class="md:w-1/2 w-full p-7 sm:p-10 lg:p-14
+                        flex flex-col justify-center gap-5">
+
+                <span class="inline-flex self-start bg-brand-dark text-white
+                             text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider">
+                    Favorite
+                </span>
+
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">
+                    Bola Keju Kentang Original
+                </h3>
+
+                <p class="text-brand-coral text-2xl font-bold">
+                    Rp 5.000
+                    <span class="text-sm font-medium text-stone-500">
+                        / porsi
+                    </span>
+                </p>
+
+                <p class="text-stone-600 leading-relaxed">
+                    Bola kentang keemasan yang renyah di luar dan lembut
+                    di dalam, dengan isian keju gurih yang meleleh saat
+                    dibelah. Cocok untuk camilan bersama teman dan keluarga.
+                </p>
+
+                <!-- Keunggulan Produk -->
+                <ul class="space-y-2 text-sm text-stone-600">
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check-circle"
+                           class="w-5 h-5 text-brand-coral"></i>
+                        Rasa keju gurih dan lumer
+                    </li>
+
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check-circle"
+                           class="w-5 h-5 text-brand-coral"></i>
+                        Bagian luar renyah, bagian dalam lembut
+                    </li>
+
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="check-circle"
+                           class="w-5 h-5 text-brand-coral"></i>
+                        Cocok untuk menemani waktu santai
+                    </li>
+                </ul>
+
+                <!-- Tombol WhatsApp -->
+                <a
+                    href="https://wa.me/62882018675918?text=Halo%20WAKAMONO%2C%20saya%20ingin%20memesan%20Bola%20Keju%20Kentang%20Original"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex self-start items-center justify-center
+                           gap-2 px-7 py-3.5 bg-brand-coral
+                           hover:bg-brand-coralHover text-white
+                           font-semibold rounded-full shadow-md transition-all">
+
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Pesan via WhatsApp
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- TIM KAMI -->
+    <section id="tim" class="py-24 food-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-coral font-semibold text-sm uppercase tracking-wider">
+                    Struktur Organisasi
+                </span>
+
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">
+                    Tim Di Balik WAKAMONO
+                </h2>
+
+                <p class="text-stone-600 text-sm">
+                    Tim yang bekerja sama menghadirkan produk berkualitas.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="product-card p-8 text-center">
+                    <div class="w-24 h-24 rounded-full bg-brand-dark text-white mx-auto flex items-center justify-center font-bold text-2xl mb-4">
+                        AZ
+                    </div>
+
+                    <h3 class="font-bold text-lg text-brand-dark">
+                        Abu Zikri Agnia Ilman
+                    </h3>
+
+                    <p class="text-xs font-bold text-brand-coral uppercase mt-1 mb-3">
+                        Founder / Leader
+                    </p>
+
+                    <p class="text-sm text-stone-500">
+                        Mengelola arah usaha, pengembangan produk, dan kualitas.
+                    </p>
+                </div>
+
+                <div class="product-card p-8 text-center">
+                    <div class="w-24 h-24 rounded-full bg-brand-coral text-white mx-auto flex items-center justify-center font-bold text-2xl mb-4">
+                        SR
+                    </div>
+
+                    <h3 class="font-bold text-lg text-brand-dark">
+                        Syahrul Ramadhan
+                    </h3>
+
+                    <p class="text-xs font-bold text-brand-coral uppercase mt-1 mb-3">
+                        Finance / Keuangan
+                    </p>
+
+                    <p class="text-sm text-stone-500">
+                        Mengelola keuangan, biaya produksi, dan harga produk.
+                    </p>
+                </div>
+
+                <div class="product-card p-8 text-center">
+                    <div class="w-24 h-24 rounded-full bg-amber-600 text-white mx-auto flex items-center justify-center font-bold text-2xl mb-4">
+                        RS
+                    </div>
+
+                    <h3 class="font-bold text-lg text-brand-dark">
+                        Rayhan Syaqib Aqil
+                    </h3>
+
+                    <p class="text-xs font-bold text-brand-coral uppercase mt-1 mb-3">
+                        Marketing & Promosi
+                    </p>
+
+                    <p class="text-sm text-stone-500">
+                        Mengelola promosi dan komunikasi dengan pelanggan.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- KONTAK -->
+    <section id="kontak" class="py-20 food-pattern border-t border-brand-softBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <div class="space-y-6">
+                    <span class="text-brand-coral font-semibold text-sm uppercase tracking-wider">
+                        Kontak Resmi
+                    </span>
+
+                    <h2 class="font-serif text-3xl font-bold text-brand-dark">
+                        Mari Terhubung dengan WAKAMONO
+                    </h2>
+
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Ada pertanyaan atau ingin memesan bola keju kentang?
+                        Hubungi kami melalui WhatsApp.
+                    </p>
+
+                    <a href="https://wa.me/62882018675918"
+                        target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-brand-softBorder hover:border-brand-coral">
+
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="phone-call" class="w-6 h-6"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="font-bold text-brand-dark text-sm">
+                                WhatsApp Resmi
+                            </h5>
+                            <p class="text-xs text-stone-500">
+                                +62 882-0186-75918
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="cheese-banner p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-4">
+                        <span class="text-amber-200 font-bold text-xs uppercase tracking-widest">
+                            Special Snack Offer
+                        </span>
+
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold">
+                            Camilan Gurih untuk Hari Ini
+                        </h3>
+
+                        <p class="text-sm text-stone-200 leading-relaxed">
+                            Jangan lewatkan bola keju kentang favoritmu.
+                            Pesan sekarang dan nikmati kelezatannya!
+                        </p>
+
+                        <a href="https://wa.me/62882018675918?text=Halo%20WAKAMONO%2C%20saya%20ingin%20memesan%20bola%20keju%20kentang."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-brand-coral hover:bg-brand-coralHover text-white font-bold text-sm rounded-full">
+                            Pesan via WhatsApp
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-stone-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-6 border-b border-stone-700">
+
+                <a href="#beranda" class="flex items-center gap-3">
+                    <img src="logo.jpeg" width="45" alt="Logo WAKAMONO"
+                        class="logo">
+
+                    <span class="font-bold text-xl text-white tracking-widest">
+                        WAKAMONO
+                    </span>
+                </a>
+
+                <p class="text-xs text-stone-300 italic text-center">
+                    "Kreasi sederhana untuk yang teristimewa"
+                </p>
+
+                <a href="https://wa.me/62882018675918"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="WhatsApp WAKAMONO">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-400 gap-4">
+                <p>&copy; 2026 WAKAMONO. All rights reserved.</p>
+                <p>Bola Keju Kentang</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Inisialisasi ikon
+        lucide.createIcons();
+
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Harga produk
+        const prices = {
+            item1: 8000,
+            item2: 10000,
+            item3: 2000
+        };
+
+        // Jumlah awal produk
+        const quantities = {
+            item1: 0,
+            item2: 0,
+            item3: 0
+        };
+
+        // Mengubah jumlah produk
+        function updateQty(itemKey, change) {
+            quantities[itemKey] = Math.max(
+                0,
+                quantities[itemKey] + change
+            );
+
+            document.getElementById(`qty-${itemKey}`).innerText =
+                quantities[itemKey];
+
+            calculateTotal();
+        }
+
+        // Menghitung total harga
+        function calculateTotal() {
+            const total =
+                (quantities.item1 * prices.item1) +
+                (quantities.item2 * prices.item2) +
+                (quantities.item3 * prices.item3);
+
+            document.getElementById('totalPrice').innerText =
+                'Rp ' + total.toLocaleString('id-ID');
+
+            return total;
+        }
+
+        // Mengirim pesanan ke WhatsApp
+        function sendWhatsAppOrder(event) {
+            event.preventDefault();
+
+            const name =
+                document.getElementById('custName').value.trim();
+
+            const address =
+                document.getElementById('custAddress').value.trim();
+
+            const total = calculateTotal();
+
+            if (
+                quantities.item1 === 0 &&
+                quantities.item2 === 0 &&
+                quantities.item3 === 0
+            ) {
+                alert('Silakan pilih minimal satu produk terlebih dahulu.');
+                return;
+            }
+
+            let orderText =
+                'Halo WAKAMONO, saya ingin memesan bola keju kentang:\n\n';
+
+            if (quantities.item1 > 0) {
+                orderText +=
+                    `- Bola Keju Original: ${quantities.item1} porsi\n`;
+            }
+
+            if (quantities.item2 > 0) {
+                orderText +=
+                    `- Bola Keju Pedas: ${quantities.item2} porsi\n`;
+            }
+
+            if (quantities.item3 > 0) {
+                orderText +=
+                    `- Extra Cheese: ${quantities.item3} tambahan\n`;
+            }
+
+            orderText +=
+                `\nTotal Pembayaran: Rp ${total.toLocaleString('id-ID')}\n`;
+
+            orderText += `Nama Pemesan: ${name}\n`;
+            orderText += `Alamat/Lokasi: ${address}\n\n`;
+            orderText += 'Mohon diproses. Terima kasih!';
+
+            const phone = '62882018675918';
+
+            const waUrl =
+                `https://wa.me/${phone}?text=${encodeURIComponent(orderText)}`;
+
+            window.open(waUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
